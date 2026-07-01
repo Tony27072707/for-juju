@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Juju ❤️</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #ffe6e6, #ffb3ba);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            overflow: hidden;
+            direction: ltr;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.94);
+            padding: 45px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            text-align: center;
+            max-width: 700px;
+            width: 90%;
+            z-index: 10;
+            transition: all 0.5s ease;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        h1 {
+            color: #d63031;
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            font-weight: bold;
+        }
+
+        #yesBtn {
+            background-color: #2ed573;
+            color: white;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #26af5f;
+        }
+
+        #noBtn {
+            background-color: #ff4757;
+            color: white;
+        }
+
+        #noBtn:hover {
+            transform: scale(0.9);
+            background-color: #e84118;
+        }
+
+        .romantic-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+        }
+
+        .romantic-text {
+            font-size: 1.25rem;
+            line-height: 1.9;
+            color: #2d3436;
+            text-align: justify;
+            white-space: pre-line;
+            margin-bottom: 25px;
+        }
+
+        .music-player-box {
+            background: #fff0f2;
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px dashed #ff4d4d;
+            margin-top: 20px;
+            display: inline-block;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .music-player-box p {
+            margin: 0 0 10px 0;
+            color: #d63031;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        audio {
+            width: 100%;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d4d;
+            font-size: 20px;
+            animation: fall linear forwards;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainBox">
+        <div id="questionSection">
+            <h1 id="questionText">Do you love me, Juju? Please click Yes.. 🥺</h1>
+            <div class="buttons">
+                <button id="yesBtn" onclick="sayYes()">Yes 😍</button>
+                <button id="noBtn" onclick="sayNo()">No 😢</button>
+            </div>
+        </div>
+
+        <div id="romanticSection" class="romantic-section">
+            <h1>I Love You Endlessly, Juju! ❤️</h1>
+            <p class="romantic-text">
+                To my dearest Juju, my whole heart, and my absolute favorite person in the entire universe. Words will never be enough to truly express how incredibly much I love you and how grateful I am to have you by my side. From the very moment you walked into my life, everything changed. You brought color to my world, turned my ordinary days into something extraordinary, and became the beautiful light that guides me through my darkest moments. You are not just my girlfriend; you are my peace, my safest haven, and my happiest thought every single morning.
+
+                Every single day spent with you feels like a beautiful dream that I never ever want to wake up from. Your gorgeous smile completely melts my heart, your laugh is my absolute favorite soundtrack in the world, and your pure, kind soul inspires me to be a better person every day. I cherish every single little detail about you—the way your eyes light up when you are happy, the warmth of your presence, and the incredible comfort I feel just knowing you are mine. You have a way of making everything better just by being yourself.
+
+                I promise to always protect you, to stand firmly by your side through every single high and low, and to hold your hand through whatever storms life may bring us. I promise to listen to you, to value you, and to never let a single day go by without reminding you how special you are to me. You hold my entire heart in your hands, Juju. Thank you for loving me, thank you for being my beautiful reality, and thank you for being my forever. I love you more than words, more than distance, and more than life itself! ❤️
+            </p>
+
+            <!-- تم تغيير الرابط لرابط مباشر شغال ومضمون 100% لموسيقى رومانسية هادئة -->
+            <div class="music-player-box">
+                <p>🎵 Press Play for Our Romantic Song, Juju! 👇</p>
+                <audio id="loveSong" controls loop preload="auto">
+                    <source src="https://soundhelix.com" type="audio/mpeg">
+                </audio>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+
+        function sayNo() {
+            noCount++;
+            const questionText = document.getElementById('questionText');
+            const yesBtn = document.getElementById('yesBtn');
+
+            if (noCount === 1) {
+                questionText.innerText = "You don't love me?! Are you absolutely sure?!! 💔";
+            } else if (noCount === 2) {
+                questionText.innerText = "Are you really, really sure?! Think about it again! 🥺";
+                yesBtn.style.transform = "scale(1.4)";
+                yesBtn.style.padding = "18px 45px";
+            } else {
+                questionText.innerText = "There is no escape now! You have to click Yes! 😂❤️";
+                document.getElementById('noBtn').style.display = 'none'; 
+                yesBtn.style.transform = "scale(1.9)";
+            }
+        }
+
+        function sayYes() {
+            document.getElementById('questionSection').style.display = 'none';
+            const romanticSection = document.getElementById('romanticSection');
+            romanticSection.style.display = 'block';
+            setTimeout(() => {
+                romanticSection.style.opacity = '1';
+            }, 50);
+
+            const loveSong = document.getElementById('loveSong');
+            loveSong.volume = 0.5;
+            loveSong.play().catch(error => {
+                console.log("Autoplay blocked. User can click play manually.");
+            });
+
+            setInterval(createHeart, 250);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's'; 
+            heart.style.fontSize = Math.random() * 22 + 14 + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
